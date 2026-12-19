@@ -38,6 +38,15 @@ npx serve .
 npx ngrok http 8080
 ```
 
+Vlastní lokální certifikát si vygeneruj sám (soubory `*.pem` jsou v `.gitignore`, do gitu nepatří):
+```bash
+# mkcert (doporučeno, telefon mu po instalaci kořenové CA důvěřuje)
+mkcert -key-file key.pem -cert-file cert.pem localhost TVOJE-IP
+# nebo self-signed přes openssl
+openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 365 -subj "/CN=localhost"
+npx serve . --ssl-cert cert.pem --ssl-key key.pem -l 8080
+```
+
 ### Krok 2: Vygeneruj targets.mind
 
 1. Otevři `compiler.html` v prohlížeči (přes localhost)
